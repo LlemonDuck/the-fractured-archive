@@ -45,14 +45,6 @@ class RemoveMoiaWalkSceneryTilesTest
 	}
 
 	@Test
-	void onlyMatchesObjectExamine()
-	{
-		assertTrue(RemoveMoiaWalkSceneryTiles.isExamineObject(MenuAction.EXAMINE_OBJECT, "Examine"));
-		assertFalse(RemoveMoiaWalkSceneryTiles.isExamineObject(MenuAction.EXAMINE_NPC, "Examine"));
-		assertFalse(RemoveMoiaWalkSceneryTiles.isExamineObject(MenuAction.EXAMINE_OBJECT, "Cancel"));
-	}
-
-	@Test
 	void enabledOnlyInMoiaWhenConfigured()
 	{
 		RemoveMoiaWalkSceneryTiles p = new RemoveMoiaWalkSceneryTiles(null);

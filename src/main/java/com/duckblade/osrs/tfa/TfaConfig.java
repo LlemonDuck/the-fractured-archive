@@ -289,7 +289,7 @@ public interface TfaConfig extends Config
 	@ConfigItem(
 		keyName = "moiaRemoveWalkSceneryTiles",
 		name = "Remove Walk Here",
-		description = "Removes 'Walk here' and object 'Examine' options outside the walkable area while you are inside the Moia arena.",
+		description = "Blocks 'Walk here' clicks outside the walkable area while you are inside the Moia arena.",
 		position = 0,
 		section = SECTION_MOIA
 	)

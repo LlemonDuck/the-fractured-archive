@@ -10,13 +10,12 @@ import javax.inject.Singleton;
 import lombok.RequiredArgsConstructor;
 import net.runelite.api.Client;
 import net.runelite.api.MenuAction;
-import net.runelite.api.MenuEntry;
 import net.runelite.api.Player;
 import net.runelite.api.Tile;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldArea;
 import net.runelite.api.coords.WorldPoint;
-import net.runelite.api.events.MenuEntryAdded;
+import net.runelite.api.events.MenuOptionClicked;
 import net.runelite.client.eventbus.Subscribe;
 
 @Singleton
@@ -26,7 +25,6 @@ public class RemoveMoiaWalkSceneryTiles
 {
 
 	private static final String ENTRY_WALK_HERE = "Walk here";
-	private static final String ENTRY_EXAMINE = "Examine";
 
 	@VisibleForTesting
 	static final WorldArea WALKABLE_ARENA = new WorldArea(4059, 5659, 9, 9, 0);
@@ -41,27 +39,18 @@ public class RemoveMoiaWalkSceneryTiles
 	}
 
 	@Subscribe
-	public void onMenuEntryAdded(MenuEntryAdded e)
+	public void onMenuOptionClicked(MenuOptionClicked e)
 	{
-		MenuEntry me = e.getMenuEntry();
-		WorldPoint target;
-		if (isWalkHere(me.getType(), me.getOption()))
-		{
-			target = hoveredPoint();
-		}
-		else if (isExamineObject(me.getType(), me.getOption()))
-		{
-			target = objectPoint(me);
-		}
-		else
+		if (!isWalkHere(e.getMenuAction(), e.getMenuOption()))
 		{
 			return;
 		}
 
 		WorldPoint player = playerPoint();
+		WorldPoint target = hoveredPoint();
 		if (player != null && target != null && shouldRemove(player, target))
 		{
-			client.getMenu().removeMenuEntry(me);
+			e.consume();
 		}
 	}
 
@@ -69,12 +58,6 @@ public class RemoveMoiaWalkSceneryTiles
 	static boolean isWalkHere(MenuAction type, String option)
 	{
 		return type == MenuAction.WALK && ENTRY_WALK_HERE.equals(option);
-	}
-
-	@VisibleForTesting
-	static boolean isExamineObject(MenuAction type, String option)
-	{
-		return type == MenuAction.EXAMINE_OBJECT && ENTRY_EXAMINE.equals(option);
 	}
 
 	@VisibleForTesting
@@ -96,12 +79,5 @@ public class RemoveMoiaWalkSceneryTiles
 		Tile t = client.getTopLevelWorldView().getSelectedSceneTile();
 		LocalPoint lp = t == null ? null : t.getLocalLocation();
 		return lp == null ? null : WorldPoint.fromLocalInstance(client, lp);
-	}
-
-	private WorldPoint objectPoint(MenuEntry me)
-	{
-		// object entries carry the object's scene coordinates in param0/param1
-		LocalPoint lp = LocalPoint.fromScene(me.getParam0(), me.getParam1(), client.getTopLevelWorldView());
-		return WorldPoint.fromLocalInstance(client, lp);
 	}
 }
