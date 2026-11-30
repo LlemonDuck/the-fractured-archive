@@ -50,6 +50,7 @@ public class RaidStateTracker
 
 	private static final String MESSAGE_ROOM_STARTED = "Challenge started: ";
 	private static final String MESSAGE_ROOM_FINISHED = "Challenge complete";
+	private static final String MESSAGE_ROOM_RESTART = "Your party failed to complete the challenge. You may try again...";
 
 	private static final ImmutableSet<Integer> PLAYER_NAME_VARCS = ImmutableSet.of(
 		VarClientID.TFA_CLIENT_NAME0,
@@ -215,6 +216,11 @@ public class RaidStateTracker
 		else if (message.startsWith(MESSAGE_ROOM_FINISHED))
 		{
 			updatePhase(PHASE_COMPLETED);
+		}
+		else if (message.startsWith(MESSAGE_ROOM_RESTART))
+		{
+			ocellusQuadrantDestructs = 0;
+			updatePhase(PHASE_UNSTARTED);
 		}
 	}
 
