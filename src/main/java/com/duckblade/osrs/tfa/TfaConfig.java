@@ -663,8 +663,7 @@ public interface TfaConfig extends Config
 		keyName = "dryStreakChatCommandEnabled",
 		name = "!tfadry Chat Command",
 		description = "Responds to !tfadry in chat with the sender's dry streaks. Typing it yourself shares your streaks. " +
-			"Streaks only update while the dry streak trackers above are enabled. " +
-			"Streaks are stored in RuneLite's !duels chat command data, so using this overwrites your !duels stats.",
+			"Streaks only update while the dry streak trackers above are enabled.",
 		position = 14,
 		section = SECTION_LOOT
 	)

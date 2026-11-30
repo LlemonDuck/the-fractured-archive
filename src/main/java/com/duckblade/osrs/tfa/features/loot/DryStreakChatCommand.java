@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.util.concurrent.ScheduledExecutorService;
 import javax.inject.Inject;
 import javax.inject.Singleton;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
@@ -21,7 +23,6 @@ import net.runelite.client.chat.ChatCommandManager;
 import net.runelite.client.events.ChatInput;
 import net.runelite.client.util.ColorUtil;
 import net.runelite.client.util.Text;
-import net.runelite.http.api.chat.Duels;
 
 @Slf4j
 @Singleton
@@ -31,6 +32,15 @@ public class DryStreakChatCommand
 {
 
 	static final String COMMAND = "!tfadry";
+	private static final String KEY = "tfadry";
+
+	@NoArgsConstructor
+	@AllArgsConstructor
+	static class DryStreaks
+	{
+		int personal;
+		int team;
+	}
 
 	private final Client client;
 	private final ClientThread clientThread;
@@ -69,10 +79,10 @@ public class DryStreakChatCommand
 			return;
 		}
 
-		Duels streaks;
+		DryStreaks streaks;
 		try
 		{
-			streaks = chatClient.getDuels(player);
+			streaks = chatClient.get(player, KEY, DryStreaks.class);
 		}
 		catch (IOException ex)
 		{
@@ -80,7 +90,7 @@ public class DryStreakChatCommand
 			return;
 		}
 
-		String response = formatResponse(streaks.getWins(), streaks.getLosses());
+		String response = formatResponse(streaks);
 		MessageNode messageNode = chatMessage.getMessageNode();
 		clientThread.invoke(() ->
 		{
@@ -104,7 +114,7 @@ public class DryStreakChatCommand
 		{
 			try
 			{
-				chatClient.submitDuels(playerName, personal, team, 0, 0);
+				chatClient.submit(playerName, KEY, new DryStreaks(personal, team));
 			}
 			catch (Exception ex)
 			{
@@ -118,12 +128,12 @@ public class DryStreakChatCommand
 		return true;
 	}
 
-	static String formatResponse(int personal, int team)
+	static String formatResponse(DryStreaks streaks)
 	{
 		return String.format(
 			"TFA Dry Streak - Personal: %s / Team: %s",
-			ColorUtil.wrapWithColorTag(String.format("%,d", personal), Color.RED),
-			ColorUtil.wrapWithColorTag(String.format("%,d", team), Color.RED)
+			ColorUtil.wrapWithColorTag(String.format("%,d", streaks.personal), Color.RED),
+			ColorUtil.wrapWithColorTag(String.format("%,d", streaks.team), Color.RED)
 		);
 	}
 }

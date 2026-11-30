@@ -87,7 +87,7 @@ Utilities and information for raiding The Fractured Archive.
 - **Loot Chest Highlight**: Highlights your loot chest to help quickly identify it.
 - **Recolour Flames**: Recolours the loot room brazier flames when there is no purple, when the purple is yours, and when it belongs to a teammate.
 - **Team and Personal Dry Streak**: Shows raids since your team's or your own last purple, in chat when you enter the loot room.
-- **!tfadry Chat Command**: Responds to !tfadry in chat with the sender's dry streaks. Streaks are stored in RuneLite's !duels chat command data, so using this overwrites your !duels stats.
+- **!tfadry Chat Command**: Responds to !tfadry in chat with the sender's dry streaks.
 
 </details>
 
