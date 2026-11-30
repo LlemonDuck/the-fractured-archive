@@ -26,6 +26,7 @@ import com.duckblade.osrs.tfa.features.ocellus.ProceedIndicator;
 import com.duckblade.osrs.tfa.features.pointstracker.PartyDamageTracker;
 import com.duckblade.osrs.tfa.features.pointstracker.PointsOverlay;
 import com.duckblade.osrs.tfa.features.pointstracker.PointsTracker;
+import com.duckblade.osrs.tfa.features.practice.GuthixRootCounter;
 import com.duckblade.osrs.tfa.features.resupply.BuyMenuSwapper;
 import com.duckblade.osrs.tfa.features.resupply.QuartermasterReminder;
 import com.duckblade.osrs.tfa.features.timetracking.TimeTracker;
@@ -69,6 +70,7 @@ public class TfaModule extends AbstractModule
 		DryStreakTracker dryStreakTracker,
 		EmptyNamesRemover emptyNamesRemover,
 		FadeDisabler fadeDisabler,
+		GuthixRootCounter guthixRootCounter,
 		HealthBarsOverlay healthBarsOverlay,
 		LobbyBoardHighlighter lobbyBoardHighlighter,
 		LobbyOverheadTextMuter lobbyOverheadTextMuter,
@@ -111,6 +113,7 @@ public class TfaModule extends AbstractModule
 			dryStreakTracker,
 			emptyNamesRemover,
 			fadeDisabler,
+			guthixRootCounter,
 			healthBarsOverlay,
 			lobbyBoardHighlighter,
 			lobbyOverheadTextMuter,

@@ -110,6 +110,14 @@ public interface TfaConfig extends Config
 	)
 	String SECTION_TIME_TRACKER = "timeTracker";
 
+	@ConfigSection(
+		name = "Practice Mode",
+		description = "Options for practice mode.",
+		position = 11,
+		closedByDefault = true
+	)
+	String SECTION_PRACTICE_MODE = "practiceMode";
+
 	// Miscellaneous
 
 	@ConfigItem(
@@ -831,6 +839,21 @@ public interface TfaConfig extends Config
 	default boolean timeTrackerChatMessage()
 	{
 		return false;
+	}
+
+	// practice mode
+
+	@ConfigItem(
+		keyName = "guthixRootCounter",
+		name = "Guthixian Root Counter",
+		description = "Show an overlay counting how many Guthixian roots you have consumed in the current room." +
+			"<br />The count is kept after the room is completed, and reset when the next room starts.",
+		position = 0,
+		section = SECTION_PRACTICE_MODE
+	)
+	default boolean guthixRootCounter()
+	{
+		return true;
 	}
 
 	// hidden
