@@ -32,19 +32,23 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import net.runelite.client.ui.overlay.components.ComponentConstants;
 import net.runelite.client.ui.overlay.components.LayoutableRenderableEntity;
 import net.runelite.client.ui.overlay.components.TextComponent;
 
 @Setter
-public class DoubleHpBarComponent implements LayoutableRenderableEntity
+@RequiredArgsConstructor
+class HpBarRowComponent implements LayoutableRenderableEntity
 {
 
 	private static final Color COLOUR_HEALTH = new Color(0, 146, 54, 230);
 	private static final Color COLOUR_HURT = new Color(102, 15, 16, 230);
 	private static final Color COLOUR_DEAD = Color.DARK_GRAY;
 	private static final Color COLOUR_NAME = Color.WHITE;
+
+	private final boolean singleColumn;
 
 	private double value1;
 	private String centerLabel1;
@@ -66,7 +70,7 @@ public class DoubleHpBarComponent implements LayoutableRenderableEntity
 		final int totalWidth = preferredSize.width;
 		final int totalHeight = Math.max(preferredSize.height, 16);
 
-		final int barWidth = (totalWidth - gap) / 2;
+		final int barWidth = singleColumn ? totalWidth : (totalWidth - gap) / 2;
 
 		drawBar(
 			graphics,

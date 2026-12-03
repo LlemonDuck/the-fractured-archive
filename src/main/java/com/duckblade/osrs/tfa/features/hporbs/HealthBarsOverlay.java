@@ -62,6 +62,7 @@ public class HealthBarsOverlay
 	private final Client client;
 
 	private HpOrbMode mode;
+	private boolean singleColumn;
 
 	@Inject
 	public HealthBarsOverlay(Client client)
@@ -78,8 +79,14 @@ public class HealthBarsOverlay
 	@Override
 	public boolean isEnabled(TfaConfig config, RaidState raidState)
 	{
+		if (!raidState.isInRaid())
+		{
+			return false;
+		}
+
 		mode = config.hpOrbsMode();
-		return raidState.isInRaid() && mode != HpOrbMode.ORBS;
+		singleColumn = mode == HpOrbMode.HEALTH_BARS && config.hpBarsSingleColumn();
+		return mode != HpOrbMode.ORBS;
 	}
 
 	@Subscribe
@@ -128,10 +135,15 @@ public class HealthBarsOverlay
 			return super.render(graphics);
 		}
 
-		DoubleHpBarComponent current = new DoubleHpBarComponent();
+		HpBarRowComponent pendingRow = null;
 		for (int i = 0; i < 8; i++)
 		{
 			String playerName = client.getVarcStrValue(VarClientID.TFA_CLIENT_NAME0 + i);
+			if (Strings.isNullOrEmpty(playerName))
+			{
+				continue;
+			}
+
 			double hpFactor = hpFactor(client.getVarbitValue(VarbitID.TFA_CLIENT_P0 + i) - 1);
 			if (hpFactor > 1.0)
 			{
@@ -140,22 +152,22 @@ public class HealthBarsOverlay
 				hpFactor = -1.0;
 			}
 
-			if (Strings.isNullOrEmpty(playerName))
+			if (pendingRow == null)
 			{
-				continue;
-			}
-
-			if (i % 2 == 0)
-			{
-				current.setCenterLabel1(playerName);
-				current.setValue1(hpFactor);
-				panelComponent.getChildren().add(current);
+				HpBarRowComponent row = new HpBarRowComponent(singleColumn);
+				row.setCenterLabel1(playerName);
+				row.setValue1(hpFactor);
+				panelComponent.getChildren().add(row);
+				if (!singleColumn)
+				{
+					pendingRow = row;
+				}
 			}
 			else
 			{
-				current.setCenterLabel2(playerName);
-				current.setValue2(hpFactor);
-				current = new DoubleHpBarComponent();
+				pendingRow.setCenterLabel2(playerName);
+				pendingRow.setValue2(hpFactor);
+				pendingRow = null;
 			}
 		}
 

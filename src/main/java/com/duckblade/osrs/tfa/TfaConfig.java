@@ -145,10 +145,22 @@ public interface TfaConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "hpBarsSingleColumn",
+		name = " ↳ Single Column",
+		description = "Shows one health bar per row when HP Orbs is set to Health Bars.",
+		position = 3,
+		section = SECTION_MISCELLANEOUS
+	)
+	default boolean hpBarsSingleColumn()
+	{
+		return false;
+	}
+
+	@ConfigItem(
 		keyName = "hideFadeTransition",
 		name = "Hide Fade Transition",
 		description = "Hides the fade transition between loading zones.",
-		position = 3,
+		position = 4,
 		section = SECTION_MISCELLANEOUS
 	)
 	default boolean hideFadeTransition()
@@ -160,7 +172,7 @@ public interface TfaConfig extends Config
 		keyName = "quickProceedEnable",
 		name = "Quick Proceed",
 		description = "Left click proceed on NPCs and quick-enter/quick-use entryways.",
-		position = 4,
+		position = 5,
 		section = SECTION_MISCELLANEOUS
 	)
 	default boolean quickProceedEnable()
