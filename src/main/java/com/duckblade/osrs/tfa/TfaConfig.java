@@ -135,7 +135,7 @@ public interface TfaConfig extends Config
 	@ConfigItem(
 		keyName = "hpOrbsMode",
 		name = "HP Orbs",
-		description = "Removes HP orbs from the screen or replaces them with health bars.",
+		description = "Changes the layout of HP orbs, hides them, or replaces them with health bars.",
 		position = 2,
 		section = SECTION_MISCELLANEOUS
 	)
@@ -147,7 +147,7 @@ public interface TfaConfig extends Config
 	@ConfigItem(
 		keyName = "hpBarsSingleColumn",
 		name = " ↳ Single Column",
-		description = "Shows one health bar per row when HP Orbs is set to Health Bars.",
+		description = "Shows one health bar per row when HP Orbs is set to Orbs or Health Bars.",
 		position = 3,
 		section = SECTION_MISCELLANEOUS
 	)

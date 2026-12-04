@@ -7,6 +7,7 @@ import com.duckblade.osrs.tfa.features.QuickProceedSwaps;
 import com.duckblade.osrs.tfa.features.autocast.AutocastWarning;
 import com.duckblade.osrs.tfa.features.ezekiel.SwordHealthBarRecolour;
 import com.duckblade.osrs.tfa.features.hporbs.HealthBarsOverlay;
+import com.duckblade.osrs.tfa.features.hporbs.SingleColumnHpOrbs;
 import com.duckblade.osrs.tfa.features.lobby.AmbientNoiseMuter;
 import com.duckblade.osrs.tfa.features.lobby.ClaimYourLoot;
 import com.duckblade.osrs.tfa.features.lobby.EmptyNamesRemover;
@@ -94,6 +95,7 @@ public class TfaModule extends AbstractModule
 		RemoveMoiaWalkSceneryTiles removeMoiaWalkSceneryTiles,
 		ReorderAllianceLogTabs reorderAllianceLogTabs,
 		SpellbookWarning spellbookWarning,
+		SingleColumnHpOrbs singleColumnHpOrbs,
 		SwordHealthBarRecolour swordHealthBarRecolour,
 		TimeTracker timeTracker,
 		TimeTrackerChatMessage timeTrackerChatMessage,
@@ -137,6 +139,7 @@ public class TfaModule extends AbstractModule
 			removeMoiaWalkSceneryTiles,
 			reorderAllianceLogTabs,
 			spellbookWarning,
+			singleColumnHpOrbs,
 			swordHealthBarRecolour,
 			timeTracker,
 			timeTrackerChatMessage,

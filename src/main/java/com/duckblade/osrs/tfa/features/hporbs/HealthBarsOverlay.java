@@ -86,7 +86,7 @@ public class HealthBarsOverlay
 
 		mode = config.hpOrbsMode();
 		singleColumn = mode == HpOrbMode.HEALTH_BARS && config.hpBarsSingleColumn();
-		return mode != HpOrbMode.ORBS;
+		return mode == HpOrbMode.HEALTH_BARS || mode == HpOrbMode.HIDDEN;
 	}
 
 	@Subscribe

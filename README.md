@@ -14,7 +14,7 @@ Utilities and information for raiding The Fractured Archive.
 <summary>Miscellaneous</summary>
 
 - **Show Updates**: Opens a panel describing plugin updates after new features are added.
-- **HP Orbs**: Hides the HP orbs or replaces them with health bars.
+- **HP Orbs**: Shows the HP orbs in a single column, hides them, or replaces them with health bars.
 - **Hide Fade Transition**: Hides the fade-to-black between rooms.
 - **Quick Proceed**: Left-click Proceed on NPCs and quick-enter/quick-use entryways.
 
