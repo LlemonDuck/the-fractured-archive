@@ -36,6 +36,7 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.stream.Stream;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.extern.slf4j.Slf4j;
@@ -105,7 +106,22 @@ public class HealthBarsOverlay
 		{
 			orbW.setHidden(true);
 
-			int otherHeights = Arrays.stream(orbW.getParent().getStaticChildren())
+			int orbY = orbW.getOriginalHeight();
+			Stream.concat(Arrays.stream(orbW.getParent().getStaticChildren()), Arrays.stream(orbW.getParent().getDynamicChildren()))
+				.filter(Objects::nonNull)
+				.filter(widget -> !widget.isHidden())
+				.filter(widget -> widget != orbW)
+				.forEach(w ->
+				{
+					int oldY = w.getOriginalY();
+					if (oldY > orbY)
+					{
+						w.setOriginalY(oldY - orbY)
+							.revalidate();
+					}
+				});
+
+			int otherHeights = Stream.concat(Arrays.stream(orbW.getParent().getStaticChildren()), Arrays.stream(orbW.getParent().getDynamicChildren()))
 				.filter(Objects::nonNull)
 				.filter(widget -> !widget.isHidden())
 				.filter(widget -> widget != orbW)
